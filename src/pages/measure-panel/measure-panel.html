@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <ion-title>Settings</ion-title>
+  </ion-navbar>
+</ion-header>
+<ion-content padding>
+  <ion-grid>
+    <ion-row padding-bottom>
+      <ion-col>
+          <ion-item>
+            <ion-label>Active layer</ion-label>
+            <ion-select [(ngModel)]="measurementService.selectedLayerClientId" okText="Ok" cancelText="Mégse">
+              <ion-option *ngFor="let item of layerList.layerList" [value]="item.clientId">
+                {{item.name}}
+              </ion-option>
+            </ion-select>
+          </ion-item>          
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+          <label class="custom-label">Offset forward</label>
+          <input class="custom-input" [(ngModel)]="measurementService.forward" type="number">
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+          <label class="custom-label">Offset side</label>
+          <input class="custom-input" [(ngModel)]="measurementService.side" type="number">
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+          <label class="custom-label">Minimum distance (m)</label>
+          <input class="custom-input" [(ngModel)]="measurementService.minDistance" type="number">
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+          <label class="custom-label">Time (ms)</label>
+          <input class="custom-input" [(ngModel)]="measurementService.minTime" type="number">
+      </ion-col>
+    </ion-row>
+    <ion-row padding-top>
+      <ion-col>
+          <button color="primary" ion-button (click)="startMeasurement()">
+            Set
+          </button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+ 
+  
+

@@ -1,0 +1,14 @@
+.custom-input{    
+    border: 1px solid color($colors, dark);
+    width:100%;
+    background: transparent;
+    padding: 1.5rem 1rem;
+    border-radius:$input-border-radius;
+    &:focus{
+        border-color:color($colors, primary)
+    }
+}
+.custom-label{
+    margin-bottom:0.5rem;
+    display:inline-block;
+}

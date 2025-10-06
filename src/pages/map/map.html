@@ -1,0 +1,142 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title *ngIf="layerList.getActive().clientId != undefined">
+      Active Layer: {{layerList.getActive().name}}
+    </ion-title>
+    <ion-title *ngIf="layerList.getActive().clientId == undefined">
+      Active layer not found!
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+<ion-content>
+  <div id="map" class="map" data-tap-disabled="true" (press)="mapPressed($event)">
+    <ion-toolbar *ngIf="layerList.getActive().clientId != undefined">
+        <!-- Alap menü: nincs input, kijelölés, navigáció, desztináció select -->
+        <div  *ngIf="!featureModifyService.isModificationInProgress
+        && mapSelectService.getSelectedFeatures().length < 1
+        && !navigationService.isDestinationSelectOn
+        && !navigationService.isNavigationOn
+        && !measurementService.isMeasurementOn
+        && !layerList.getActive().isInputInProgress
+        && !mapInputMeasurementService.isMeasurementOn">
+          <ion-icon class="main-control-button" *ngIf="!navigationService.isNavigationOn && !navigationService.isDestinationSelectOn" (tap)="selectDestinationClick()" name="pin"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="!mapWrapperService.getIsTrackingOn()"  (tap)="trackingOnClick()" name="locate"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="mapWrapperService.getIsTrackingOn()"  color="danger" (tap)="trackingOffClick()" name="locate"></ion-icon>
+          <ion-icon class="main-control-button" name="list-box" (tap)="startInputClick()"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="layerList.getActive().srs != 'Point' && layerList.getActive().srs != 'point'" name="videocam" (tap)="showMeasurementPanelOptionsClick()"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="bufferService.bufferFeatures.length < 1"  (tap)="mapInputMeasurementStartClick()" name="resize"></ion-icon>
+        </div>
+        <!-- Mérés a térképen -->
+        <div *ngIf="mapInputMeasurementService.isMeasurementOn">
+          <ion-icon class="main-control-button" (tap)="addGpsPointToMapInputMeasurementClick()" name="locate"></ion-icon>
+          <ion-icon class="main-control-button" (tap)="addFormInputToMapInputMeasurementClick()" name="add-circle"></ion-icon>
+          <ion-icon class="main-control-button" (tap)="removeLastPointFromMapInputMeasurementClick()" color="danger" name="backspace" ></ion-icon>
+          <ion-icon class="main-control-button" (click)="mapInputMeasurementCloseClick()" color="light" name="close"></ion-icon>
+        </div>
+        <!-- Feature input folyamatban -->
+        <div  *ngIf="layerList.getActive().isInputInProgress">
+          <ion-icon class="main-control-button"  (tap)="addGpsInputClick()" name="locate"></ion-icon>
+          <ion-icon class="main-control-button" name="add-circle" (tap)="addFormInputClick()"></ion-icon>
+          <ion-icon class="main-control-button" (tap)="showAttrInputClick()" name="clipboard"></ion-icon>
+          <ion-icon class="main-control-button" color="danger" (tap)="removeLastPointFromInputClick()" name="backspace"></ion-icon>
+          <ion-icon class="main-control-button" color="light" name="close" (tap)="cancelInputClick()"></ion-icon>
+        </div>
+        <!-- navigáció célpont kijelölése folyamatban -->
+        <div align-items-center *ngIf="!featureModifyService.isModificationInProgress && mapSelectService.getSelectedFeatures().length < 1 && navigationService.isDestinationSelectOn">
+          <ion-icon class="main-control-button" *ngIf="navigationService.destinationPoint != null && !navigationService.isNavigationOn" color="primary" (tap)="navigationOnClick()" name="checkmark"></ion-icon>
+          <span class="info-text" *ngIf="!navigationService.isNavigationOn && navigationService.isDestinationSelectOn && navigationService.destinationPoint == null">
+            Tap the map to choose a point.
+          </span>
+          <span class="info-text" *ngIf="navigationService.isNavigationOn">
+            Distance: {{navigationService.distanceFromDestination}} m
+          </span>
+          <ion-icon class="main-control-button" color="light" (tap)="cancelDestinationSelectClick()" name="close"></ion-icon>
+        </div>
+        <!-- Navigáció folyamatban -->
+        <div  *ngIf="!layerList.getActive().isInputInProgress && mapSelectService.getSelectedFeatures().length < 1 && !featureModifyService.isModificationInProgress && navigationService.isNavigationOn">
+          <ion-icon class="main-control-button" *ngIf="!mapWrapperService.getIsTrackingOn()"  (tap)="trackingOnClick()" name="locate"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="mapWrapperService.getIsTrackingOn()"  color="danger" (tap)="trackingOffClick()" name="locate"></ion-icon>
+          <ion-icon class="main-control-button" color="danger" (tap)="navigationOffClick()" name="close"></ion-icon>
+        </div>
+        <!-- Van kijelölt feature-->
+        <div  *ngIf="mapSelectService.getSelectedFeatures().length > 0 && !featureModifyService.isModificationInProgress">
+            <ion-icon class="main-control-button more-icons" *ngIf="mapSelectService.getSelectedFeatures().length == 1"  (tap)="modifyFeatureClick(mapSelectService.getSelectedFeatures()[0])" name="construct"></ion-icon>
+            <ion-icon class="main-control-button more-icons" *ngIf="mapSelectService.getSelectedFeatures().length == 1"  (tap)="measureFeaturesClick()" name="information-circle"></ion-icon>
+            <ion-icon class="main-control-button more-icons" *ngIf="mapSelectService.getSelectedFeatures().length == 1" (tap)="navigateToFeatureClick()" name="locate"></ion-icon>
+            <ion-icon class="main-control-button more-icons" *ngIf="bufferService.bufferFeatures.length == 0" (tap)="createBuffersClick()" name="disc"></ion-icon>
+            <ion-icon class="main-control-button more-icons" *ngIf="bufferService.bufferFeatures.length > 0" (tap)="cleanBuffersClick()" name="disc" color="warning"></ion-icon>
+            <ion-icon class="main-control-button more-icons" name="trash" color="danger" (tap)="deleteSelectedFeaturesClick()"></ion-icon>
+            <ion-icon class="main-control-button more-icons" color="light" (click)="clearSelectionClick()" name="close"></ion-icon>
+        </div>
+        <!-- Felmérő panel on-->
+        <div  *ngIf="measurementService.isMeasurementOn">
+            <ion-icon class="main-control-button" *ngIf="measurementService.isPlayOn" color="medium" name="play"></ion-icon>
+            <ion-icon class="main-control-button" *ngIf="!measurementService.isPlayOn" (tap)="startPanelMeasurementClick()" color="primary" name="play"></ion-icon>
+            <ion-icon class="main-control-button" name="clipboard" (tap)="showPanelAttrInputClick()"></ion-icon>
+            <ion-icon class="main-control-button" color="medium" *ngIf="!measurementService.isPlayOn" name="pause"></ion-icon>
+            <ion-icon class="main-control-button" *ngIf="measurementService.isPlayOn" (tap)="pausePanelMeasurementClick()" name="pause" color="warning"></ion-icon>
+            <ion-icon class="main-control-button" *ngIf="!measurementService.isPlayOn" name="backspace" color="medium" ></ion-icon>
+            <ion-icon class="main-control-button" name="backspace" *ngIf="measurementService.isPlayOn" (tap)="removeLastPointFromPanelInputClick()" color="danger" ></ion-icon>
+            <ion-icon class="main-control-button" (tap)="cancelPanelMeasurementClick()" name="close" color="light"></ion-icon>
+        </div>
+        <!-- módosítás folyamatban-->
+        <div *ngIf="featureModifyService.isModificationInProgress">
+          <ion-icon class="main-control-button" *ngIf="!featureModifyService.isModifyPointDragOn && !featureModifyService.isMapInputInProgress" (tap)="showAttrInputClick()" name="clipboard"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="!featureModifyService.isModifyPointSelected && !featureModifyService.isModifyPointDragOn && !featureModifyService.isMapInputInProgress" (tap)="addPointToModifyClick()"  name="add-circle"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="!featureModifyService.isModifyPointSelected && !featureModifyService.isModifyPointDragOn && !featureModifyService.isMapInputInProgress"  color="medium" name="swap"></ion-icon>
+          <!-- Point modification -->
+          <ion-icon class="main-control-button" *ngIf="featureModifyService.isModifyPointSelected && !featureModifyService.isModifyPointDragOn"  (tap)="enableModifyPointMoveClick()" name="swap"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="featureModifyService.isModifyPointSelected && !featureModifyService.isModifyPointDragOn" (tap)="deletePointClick()" name="trash" color="danger"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="featureModifyService.isModifyPointDragOn"  (tap)="acceptModifyPointMoveClick()" name="checkmark" color="primary"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="featureModifyService.isModifyPointDragOn" (tap)="cancelModifyPointMoveClick()" name="close" color="light"></ion-icon>
+          <!-- Map Input-->
+          <ion-icon *ngIf="featureModifyService.isMapInputInProgress" (tap)="acceptMapInputPointClick()" name="checkmark" color="primary"></ion-icon>
+          <ion-icon *ngIf="featureModifyService.isMapInputInProgress"  color="light" (tap)="cancelMapInputClick()" name="close"></ion-icon>
+          <ion-icon class="main-control-button" *ngIf="!featureModifyService.isMapInputInProgress && !featureModifyService.isModifyPointDragOn" color="light" (tap)="cancelModificationClick()" name="close"></ion-icon>
+        </div>
+    </ion-toolbar>
+    <div *ngIf="positionService.getPosition()[0] != -1000 && positionService.getPosition()[1] != -1000" class="position-info">
+      <span *ngIf="layerList.getActive().srs =='EPSG:4326'">
+        Lon: {{positionService.getPosition()[0]}}
+        Lat: {{positionService.getPosition()[1]}}
+      </span>
+      <span *ngIf="layerList.getActive().srs =='EPSG:3857'">
+        X: {{ projectionService.wgsToWebMercator(positionService.getPosition())[0] }}
+        Y: {{ projectionService.wgsToWebMercator(positionService.getPosition())[1] }}
+      </span>
+      <span *ngIf="layerList.getActive().srs =='EPSG:23700'">
+        X: {{ projectionService.wgsToEOV(positionService.getPosition())[0] }}
+        Y: {{ projectionService.wgsToEOV(positionService.getPosition())[1] }}
+      </span>
+      <span>({{layerList.getActive().srs}})</span>
+    </div>
+    <div class="position-info no-position" *ngIf="positionService.getPosition()[0] == -1000 || positionService.getPosition()[1] == -1000">
+      <span>Position is not available!</span>
+    </div>
+    <!-- Mérőpaneles felmérés vagy geom. bevitel infója-->
+    <div class="measurement-info" *ngIf="measurementService.isMeasurementOn || layerList.getActive().isInputInProgress ">
+      <!-- Point bevitel infók-->
+      <p  *ngIf="mapInputService.inputInfo.lastPoint !='---'">LAT/X:{{mapInputService.inputInfo.lastPoint[0]}}</p>
+      <p  *ngIf="mapInputService.inputInfo.lastPoint !='---'">LON/Y:{{mapInputService.inputInfo.lastPoint[1]}}</p>
+      <p  *ngIf="mapInputService.inputInfo.lastPoint =='---'">---</p>
+      <!--LineStr bevitel infók-->
+      <p  *ngIf="mapInputService.inputInfo.featureType=='linestring'">Last section: {{mapInputService.inputInfo.lastSectionLength}} m</p>
+      <p  *ngIf="mapInputService.inputInfo.featureType=='linestring'">Distance: {{mapInputService.inputInfo.length}} m</p>
+      <!--LineStr bevitel infók-->
+      <p  *ngIf="mapInputService.inputInfo.featureType=='polygon'">Last section: {{mapInputService.inputInfo.lastSectionLength}} m</p>
+      <p  *ngIf="mapInputService.inputInfo.featureType=='polygon'">Perimeter: {{mapInputService.inputInfo.length}} m</p>
+      <p  *ngIf="mapInputService.inputInfo.featureType=='polygon'">Area: {{mapInputService.inputInfo.area}} m2</p>
+    </div>
+    <!-- Térképi mérés infója-->
+    <div class="measurement-info" *ngIf="mapInputMeasurementService.isMeasurementOn ">
+      <!-- távolságmérés-->
+      <p *ngIf="mapInputMeasurementService.measurementType == 'distance' ">Full length: {{mapInputMeasurementService.length}} m</p>
+      <!-- kerület, terület-->
+      <p   *ngIf="mapInputMeasurementService.measurementType == 'area' ">Perimeter: {{mapInputMeasurementService.length}} m</p>
+      <p   *ngIf="mapInputMeasurementService.measurementType == 'area' ">Area: {{mapInputMeasurementService.area}} m2</p>
+    </div>
+  </div>
+</ion-content>

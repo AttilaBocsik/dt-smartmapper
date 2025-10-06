@@ -1,0 +1,33 @@
+<ion-header>
+
+  <ion-navbar>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>GPS beállítások</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <p>{{positionService.isGpsOn}}</p>
+  <button *ngIf="!positionService.isGpsOn" ion-button full (click)="startGpsClick($event)" >GPS bekapcsolása</button>
+  <button *ngIf="positionService.isGpsOn" ion-button full (click)="stopGpsClick($event)" >GPS kikapcsolása</button>
+  <h4>GGA:</h4>
+  <p *ngFor="let item of positionService.ggaArray">{{item}}</p>
+  <h4>GLL:</h4>
+  <p *ngFor="let item of positionService.gllArray">{{item}}</p>
+  <h4>GRS:</h4>
+  <p *ngFor="let item of positionService.grsArray">{{item}}</p>
+  <h4>GSA:</h4>
+  <p *ngFor="let item of positionService.gsaArray">{{item}}</p>
+  <h4>GST:</h4>
+  <p *ngFor="let item of positionService.gstArray">{{item}}</p>
+  <h4>GSV:</h4>
+  <p *ngFor="let item of positionService.gsvArray">{{item}}</p>
+  <h4>RMC:</h4>
+  <p *ngFor="let item of positionService.rmcArray">{{item}}</p>
+  <h4>ZDA:</h4>
+  <p *ngFor="let item of positionService.zdaArray">{{item}}</p>
+</ion-content>

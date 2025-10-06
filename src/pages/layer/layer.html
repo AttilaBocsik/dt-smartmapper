@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>
+      Réteg
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding *ngIf="!user.getIsLoggedIn()">
+  <p>Nincs bejelentkezve!</p>
+</ion-content>
+
+<ion-content padding *ngIf="user.getIsLoggedIn()">
+  <ion-card>
+      <ion-card-header>
+        Réteg neve:
+      </ion-card-header>
+      <ion-card-content>
+        {{layer.getName()}}
+      </ion-card-content>
+  </ion-card>
+<ion-content padding>

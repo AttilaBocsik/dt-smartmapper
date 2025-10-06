@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>
+      Project list      
+    </ion-title>
+    <ion-buttons end>
+      <button ion-button (click)="newProjectClick($event)">
+          <ion-badge   color="danger" >new</ion-badge>
+      </button>
+    
+  </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding *ngIf="!user.getIsLoggedIn()">
+  <p>You are not logged in!</p>
+</ion-content>
+
+<ion-content padding *ngIf="user.getIsLoggedIn()">
+  <ion-segment padding-top [(ngModel)]="projectType" color="primary">
+    <ion-segment-button value="own" (ionSelect)="projectList.projectType = 'own'">
+      Own projects
+    </ion-segment-button>
+    <ion-segment-button value="available" (ionSelect)="projectList.projectType = 'available'">
+      Available projects
+    </ion-segment-button>
+  </ion-segment>
+  <ul>
+      <li  *ngFor="let item of projectList.getProjectList()"> 
+          <div class="project-item" *ngIf="changeProjectType(item.syncStatus)">
+            <span class="project-title">{{item.name}}</span>
+            <small class="project-subtitle"><strong>{{item.syncStatus}}</strong></small>
+            <div class="action-buttons">
+                <button *ngIf="item.clientId != project.clientId && item.syncStatus != 'cloud'" (click)="openProjectClick(item)"  ion-button small>Open</button>
+                <button *ngIf="item.clientId != project.clientId && item.syncStatus == 'cloud'" (click)="openProjectClick(item)" ion-button  small>Download</button>
+            </div>
+          </div>
+      </li>
+  </ul>
+  
+  
+
+</ion-content>

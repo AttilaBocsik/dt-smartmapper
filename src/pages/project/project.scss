@@ -1,0 +1,54 @@
+page-project {
+    .project-action-buttons{
+        button{
+            background: transparent;
+            ion-icon{
+                padding:1rem;
+                font-size:5rem;
+            }
+        }        
+    }
+    ion-card{
+        &.active{
+            background: rgba(151,221,121,0.2);            
+        }                      
+        .layer-action-buttons{
+            ion-label{
+                padding:0;     
+                margin:0 0 0 1rem;
+                font-size:2.75rem;
+                display:inline-block;
+                ion-icon{
+                    padding:0;
+                    margin-left:0.5rem;
+                    color:color($colors, secondary);
+                    &.active{                  
+                        color: color($colors, primary);                    
+                    }   
+                }
+            } 
+        }
+        .layer-attributes{
+            h2,ion-icon{
+                padding:0;
+                margin:0;
+                overflow: hidden; 
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            ion-icon{
+                font-size:2rem;
+            }            
+        }
+        .range-md{
+            padding:0;
+            .range-pin{
+                top:-28px;
+            }
+            ion-label{
+                padding-left:1rem;
+                padding-right:1rem;
+            }
+        } 
+    }       
+}

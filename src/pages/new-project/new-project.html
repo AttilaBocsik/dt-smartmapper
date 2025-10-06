@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>
+      New project
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding *ngIf="!user.getIsLoggedIn()">
+  <p>You are not logged in!</p>
+</ion-content>
+
+<ion-content padding *ngIf="user.getIsLoggedIn()">
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+          <input class="custom-input" name="name" [(ngModel)]="name" type="text" placeholder="Project name">      
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+          <button (click)="createClick($event)" ion-button >Create</button>
+          <button (click)="cancelClick($event)" color="secondary" ion-button >Cancel</button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,0 +1,144 @@
+page-map {
+
+  ion-content{
+    width:100%;
+    height:100%;
+    .map{
+      width:100%;
+      height:100%;
+      position: absolute;
+      top:0;
+      left:0;
+      .ol-attribution{
+        display:none;
+      }
+      .ol-scale-line{
+        left:0; 
+        bottom:60px;  
+        background: rgba(31,31,31,.3);
+        .ol-scale-line-inner{
+          border-color:#fff;          
+        }
+      }
+      .ol-rotate{
+        top:auto;
+        right: auto;
+        bottom:80px;
+        left:50%;
+        transform: translateX(-50%); 
+        border-radius:50%;
+        border:1px solid color($colors, dark);    
+        button{
+          color: transparent;
+          background-color: transparent!important;
+          height:4rem;
+          width:4rem;
+          span{            
+            &:before{
+              content:'➣';
+              display:block;
+              color:color($colors,danger);
+              transform: rotate(-1.5708rad);
+              font-size:3rem;
+             }
+          }
+          
+        }      
+        &.ol-hidden{
+          visibility: visible;
+          opacity:1;
+        }  
+      }
+      .ol-zoom{
+        left:auto;
+        top:auto;
+        right: 0.5rem;
+        bottom:80px;
+        .ol-zoom-out{
+          margin-top:207px;
+        }
+      }
+      .ol-zoomslider{
+        top:auto;
+        left:auto;
+        right: 0.5rem;;
+        bottom:117px;
+        background: transparent;
+      }
+      .ol-control{
+        button{
+          background: rgba(31,31,31,.8);
+        }
+      }
+      ion-toolbar{
+        position: absolute;
+        bottom:0;
+        left:0;        
+        background: rgba(31,31,31,.8);
+        color:#fff;
+        div{
+          text-align:center;
+          background: transparent;
+          .main-control-button{
+            font-size:4rem;
+            margin: 0 1.5rem;
+            &.more-icons{
+              margin: 0 1.125rem;
+            }
+          }
+          .info-text{
+            display:inline-block;
+            padding:1rem;
+          }
+        }
+      }
+      .position-info{
+        position: absolute;
+        top:0;
+        left:0;
+        background: rgba(31,31,31,.8);
+        color:#fff;
+        width:100%;
+        padding:0.5rem 1rem;
+        z-index: 2;
+        text-align: center;
+        &.no-position{
+          background:color($colors, warning);
+        }
+      }
+      .measurement-info{
+        position: absolute;
+        top:26px;
+        right: 0;
+        background: rgba(31,31,31,.8);
+        color:#fff;
+        padding:0.5rem 1rem 0.5rem 0.5rem;
+        width: 180px;
+        overflow: hidden;                 
+        white-space: nowrap;
+        z-index:2;
+        border-top: 1px solid color($colors, light);
+
+      }
+    }
+  }  
+
+  .info-texts-bottom {
+    position: absolute;
+    bottom: 150px;
+    z-index:20;
+  }
+
+  .info-texts-top {
+    position: absolute;
+    top: 0;
+    right:0;
+    z-index:2;
+  }
+
+ 
+ 
+  
+
+ 
+}

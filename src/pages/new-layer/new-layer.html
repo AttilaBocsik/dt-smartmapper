@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>
+      New layer
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding *ngIf="!user.getIsLoggedIn()">
+  <p>You are not logged in!</p>
+</ion-content>
+
+<ion-content padding *ngIf="user.getIsLoggedIn()">
+    <ion-grid  *ngIf="project.getName() != '' && project.clientId != '' && attributeSchemaList.length > 0">
+      <ion-row>
+        <ion-col>
+            <input class="custom-input" name="name" [(ngModel)]="name" type="text" placeholder="Layer name">
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+            <ion-item>
+              <ion-label>Type</ion-label>
+              <ion-select [(ngModel)]="featureType" okText="Ok" cancelText="Cancel">
+                <ion-option *ngFor="let ft of featureTypeList" [value]="ft.typeValue">
+                  {{ft.typeTxt}}
+                </ion-option>
+              </ion-select>
+            </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+            <ion-item>
+              <ion-label>SRS</ion-label>
+              <ion-select [(ngModel)]="srs" okText="Ok" cancelText="Cancel">
+                <ion-option *ngFor="let srs of projectSRSList" [value]="srs.projectionValue">
+                  {{srs.projectionTxt}}
+                </ion-option>
+              </ion-select>
+            </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+            <ion-item>
+              <ion-label>Attribute schema</ion-label>
+              <ion-select [(ngModel)]="attributeSchema" okText="Ok" cancelText="Cancel">
+                <ion-option *ngFor="let schema of attributeSchemaList" [value]="schema.uuid">
+                  {{schema.name}}
+                </ion-option>
+              </ion-select>
+            </ion-item>
+        </ion-col>
+      </ion-row>
+      <ion-row padding-top>
+        <ion-col>
+          <button (click)="createClick($event)" color="primary" ion-button>Create</button>
+          <button (click)="cancelClick($event)" color="secondary" ion-button>Cancel</button>
+        </ion-col>
+      </ion-row>      
+    </ion-grid>
+    <ion-card *ngIf="project.getName() == '' || project.clientId == ''" color="warning" padding>
+      <p>Select a project first!</p>
+    </ion-card>
+    <ion-card *ngIf="attributeSchemaList.length < 1" color="warning" padding>
+      <p>No schema available!</p>
+    </ion-card>
+  
+
+  <ion-card >
+    
+  </ion-card>
+</ion-content>

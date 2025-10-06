@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>
+      Attribútum lista
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col col-12>
+        Keresés a következő réteg(ek)ben:
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col col-3>
+        <button *ngIf="searchType != 'active'"  ion-button color="light" (click)="activeAttrSearchClick()">Aktív</button>
+        <button *ngIf="searchType == 'active'" ion-button (click)="activeAttrSearchClick()">Aktív</button>
+      </ion-col>
+      <ion-col col-3>
+        <button *ngIf="searchType != 'all'" ion-button color="light" (click)="allAttrSearchClick()">Összes</button>
+        <button *ngIf="searchType == 'all'" ion-button (click)="allAttrSearchClick()">Összes</button>
+      </ion-col>
+      <ion-col col-3>
+        <button  *ngIf="searchType != 'custom'" ion-button color="light" ion-button (click)="customAttrSearchClick()">Egyedi</button>
+        <button  *ngIf="searchType == 'custom'" ion-button ion-button (click)="customAttrSearchClick()">Egyedi</button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <p *ngIf="searchType == 'active'">Aktív réteg: {{selectedLayer.name}}</p>
+
+  <ion-item *ngIf="searchType == 'custom'">
+    <ion-label>Kiválasztott rétegek:</ion-label>
+    <ion-select [(ngModel)]="selectedLayers" multiple="true">
+      <ion-option *ngFor="let item of layerList.layerList"  value="{{item.clientId}}">{{item.name}}</ion-option>
+    </ion-select>
+  </ion-item>
+
+
+  <ion-item>
+    <ion-input name="search" [(ngModel)]="search" type="text" placeholder="Keresés..." (input)='searchAttrs($event.target.value)'></ion-input>
+  </ion-item>
+
+
+  <!--<ion-scroll scrollX="true">
+    <ion-row >
+      <div *ngFor="let item of selectedLayer.attributeSchema.fields">{{item.name}}</div>
+    </ion-row>
+    <ion-row>
+      <div>attrs:</div>
+      <div *ngFor="let item of selectedLayer.featureList">{{item}}</div>
+    </ion-row>
+  </ion-scroll>
+-->
+  <ion-grid *ngFor="let featureListItem of selectedFeatures">
+
+    <ion-row>
+      <ion-col>{{featureListItem.layerName}}</ion-col>
+      <ion-col *ngFor="let item of layerList.getByClientId(featureListItem.layerClientId).attributeSchema.fields">{{item.name}}</ion-col>
+    </ion-row>
+
+
+    <ion-row *ngFor="let item of featureListItem.featureList" (click)="attributeClick(item)">
+      <ion-col>{{mapSelectService.isFeatureSelected(item.clientId)}}</ion-col>
+      <ion-col *ngFor="let attr of item.geoJsonFeature.properties.attributes">
+        <p>{{attr.value}}</p>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

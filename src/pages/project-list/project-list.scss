@@ -1,0 +1,22 @@
+page-project-list {
+    ul{
+       list-style: none;
+       margin:2rem 0 0 0;
+       padding:0;
+       li{
+           .project-item{
+               margin-bottom:2rem;
+               padding-bottom:1rem;
+               border-bottom:1px solid color($colors, light);
+               .project-title,.project-subtitle{
+                   display:block;
+                   padding-left:1rem;
+               }
+               .action-buttons{
+                    margin-top:0.5rem;                  
+               }
+               
+           }
+       }
+    }
+}

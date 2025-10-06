@@ -1,0 +1,33 @@
+<ion-content class="login">
+  <ion-grid>  
+      <ion-row padding-top>
+        <ion-col text-center padding>
+            <img width="127" height="112" src="assets/imgs/logo.svg">
+        </ion-col>
+      </ion-row>    
+      <ion-row>
+        <ion-col>          
+          <ion-card *ngIf="appManagerService.isOnline != true " color="warning" padding>
+            <p>Connection failure!</p>
+          </ion-card>
+        </ion-col>
+      </ion-row>     
+      <div *ngIf="appManagerService.isOnline">
+        <ion-row>
+          <ion-col padding>            
+            <input class="custom-input" name="email" [(ngModel)]="email" type="email"  placeholder="E-mail">
+          </ion-col>  
+        </ion-row>
+        <ion-row>
+          <ion-col padding>          
+            <input class="custom-input" name="password" [(ngModel)]="password" type="password" placeholder="Password">
+          </ion-col>  
+        </ion-row>
+        <ion-row>
+          <ion-col padding text-center>
+              <button ion-button (click)="loginClick($event)"  color="dark" >Login</button>         
+          </ion-col>  
+        </ion-row>
+      </div>  
+  </ion-grid>
+</ion-content>

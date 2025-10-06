@@ -1,0 +1,17 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <ion-title>Feature info</ion-title>
+  </ion-navbar>
+</ion-header>
+<ion-content padding>
+    <p *ngIf="featureType=='point'"><strong>Position:</strong> {{singleMeasurements.centroid[0]}},{{singleMeasurements.centroid[1]}}</p>
+    <div *ngIf="featureType=='linestring'">
+      <p><strong>Centroid:</strong> {{singleMeasurements.centroid[0]}},{{singleMeasurements.centroid[1]}}</p>
+      <p><strong>Length:</strong> {{singleMeasurements.length}} m</p>
+    </div>    
+    <div *ngIf="featureType=='polygon'">
+      <p><strong>Centroid:</strong> {{singleMeasurements.centroid[0]}},{{singleMeasurements.centroid[1]}}</p>
+      <p><strong>Perimeter:</strong> {{singleMeasurements.length}} m</p>
+      <p><strong>Area:</strong> {{singleMeasurements.area}} m<sup>2</sup> </p>
+    </div>    
+</ion-content>

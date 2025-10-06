@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-navbar color="dark">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>
+      SmartMapper
+    </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <h2>SmartMapper</h2>
+  <p *ngIf="user.getIsLoggedIn()">{{user.lastName}} {{user.firstName}}  </p>
+  <p *ngIf="user.getIsLoggedIn() != true">Nincs bejelentkezve!</p>
+  <button *ngIf="user.getIsLoggedIn()" ion-button full (click)="runTests($event)">Run tests</button>
+  <button *ngIf="user.getIsLoggedIn()" ion-button full (click)="logoutClick($event)">Kijelentkezés</button>
+</ion-content>
